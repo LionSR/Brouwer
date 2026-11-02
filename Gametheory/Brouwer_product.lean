@@ -12,7 +12,7 @@ noncomputable def total_card (card : I → ℕ+) : ℕ+ := ⟨(Finset.univ : Fin
   · exact Finset.univ_nonempty⟩
 
 /-- The big simplex on `total_card card` coordinates. -/
-abbrev BigSimplex := stdSimplex ℝ (Fin (total_card card))
+noncomputable abbrev BigSimplex := stdSimplex ℝ (Fin (total_card card))
 
 /-- The product of simplices indexed by `I`. -/
 abbrev ProductSimplices := (i : I) → stdSimplex ℝ (Fin (card i))
