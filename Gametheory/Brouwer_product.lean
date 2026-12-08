@@ -648,13 +648,8 @@ lemma embed_continuous : Continuous (embed_from_product card) := by
     · exact continuous_const
   · exact continuous_const
   · intro y
-    simp only [total_card]
-    norm_cast
-    apply ne_of_gt
-    apply Finset.sum_pos
-    · intro i _
-      exact PNat.pos (card i)
-    · exact Finset.univ_nonempty
+    show (total_card card : ℝ) ≠ 0
+    exact_mod_cast (total_card card).ne_zero
 
 /-- Brouwer fixed point theorem for a product of simplices, via a retraction. -/
 theorem Brouwer_Product
