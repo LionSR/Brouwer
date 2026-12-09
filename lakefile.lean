@@ -2,7 +2,10 @@ import Lake
 open Lake DSL
 
 package «Gametheory» {
-  -- add package configuration options here
+  -- Mathlib uses the module system and this library does not yet; without this Lake
+  -- warns on every Mathlib import of every file, and the warnings accumulate in the
+  -- build logs of every downstream module.
+  allowNonModules := true
 }
 
 @[default_target]
